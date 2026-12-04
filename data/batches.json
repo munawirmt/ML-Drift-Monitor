@@ -1,0 +1,36 @@
+[
+  {
+    "id": "BATCH-01",
+    "name": "Normal traffic batch",
+    "expected_status": "HEALTHY",
+    "records": [
+      {"amount": 135.0, "credit_score": 712},
+      {"amount": 165.0, "credit_score": 728},
+      {"amount": 115.0, "credit_score": 698},
+      {"amount": 190.0, "credit_score": 735},
+      {"amount": 145.0, "credit_score": 708}
+    ]
+  },
+  {
+    "id": "BATCH-02",
+    "name": "Heavy distribution shift in amount and credit_score",
+    "expected_status": "DRIFT_ALERT",
+    "records": [
+      {"amount": 4800.0, "credit_score": 490},
+      {"amount": 5200.0, "credit_score": 510},
+      {"amount": 4500.0, "credit_score": 480},
+      {"amount": 6100.0, "credit_score": 505},
+      {"amount": 4950.0, "credit_score": 495}
+    ]
+  },
+  {
+    "id": "BATCH-03",
+    "name": "Missing values in incoming batch",
+    "expected_status": "QUALITY_ALERT",
+    "records": [
+      {"amount": 140.0, "credit_score": null},
+      {"amount": null, "credit_score": 715},
+      {"amount": 155.0, "credit_score": 720}
+    ]
+  }
+]
